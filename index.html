@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="en" data-theme="void-brutalist">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08080a" />
+    <meta name="color-scheme" content="dark light" />
+    <title>NOIR &amp; LOOM // VOID ARCHIVE — AW26</title>
+    <meta
+      name="description"
+      content="Brutalist nocturnal fashion archive. Sculpted outerwear, Bhagalpur handwoven linen, and Blake-stitched footwear. Shipping across India &amp; 40+ countries."
+    />
+
+    <!-- Flipped Typography: Syne (brutalist display) + Space Grotesk (body) + JetBrains Mono (HUD) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply saved theme BEFORE first paint (avoids white flash) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('nl_theme');
+          if (saved === 'editorial-light' || saved === 'void-brutalist') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- =====================================================================
+         VOID / SIGNAL — Pure-HTML Theme Flip Engine
+         Overrides src/index.css cleanly via html[data-theme="void-brutalist"]
+         without modifying src/index.css or core React logic.
+         ===================================================================== -->
+    <style id="void-theme-engine">
+      /* ---------- 0. Pure-HTML Chrome (shown only in void-brutalist) ---------- */
+      .void-boot,
+      .void-scanlines,
+      .void-hud-frame,
+      .void-scroll-rail {
+        display: none;
+      }
+
+      html[data-theme='void-brutalist'] .void-boot,
+      html[data-theme='void-brutalist'] .void-scanlines,
+      html[data-theme='void-brutalist'] .void-hud-frame,
+      html[data-theme='void-brutalist'] .void-scroll-rail {
+        display: block;
+      }
+
+      /* ---------- 1. Design Token Inversion ---------- */
+      html[data-theme='void-brutalist'] {
+        --bg: #08080a;
+        --surface: #111115;
+        --surface-elevated: #17171c;
+        --ink: #f4f2ec;
+        --ink-soft: #b8b6b0;
+        --ink-muted: #84848e;
+        --line: #24242c;
+        --line-strong: #3b3b47;
+        --accent: #ff3b1f;
+        --accent-deep: #d9260d;
+        --lime: #c8ff3e;
+        --danger: #ff453a;
+        --success: #c8ff3e;
+
+        --font-display: 'Syne', 'Space Grotesk', sans-serif;
+        --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+        color-scheme: dark;
+        background: #08080a;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] body {
+        background: #08080a;
+        color: #f4f2ec;
+        font-family: var(--font-sans);
+        letter-spacing: -0.005em;
+      }
+
+      html[data-theme='void-brutalist'] ::selection {
+        background: #ff3b1f;
+        color: #08080a;
+      }
+
+      html[data-theme='void-brutalist'] select option {
+        background: #111115;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      html[data-theme='void-brutalist'] ::-webkit-scrollbar-track {
+        background: #08080a;
+      }
+      html[data-theme='void-brutalist'] ::-webkit-scrollbar-thumb {
+        background: #2e2e38;
+        border: 2px solid #08080a;
+      }
+      html[data-theme='void-brutalist'] ::-webkit-scrollbar-thumb:hover {
+        background: #ff3b1f;
+      }
+
+      /* ---------- 2. Refined Cursor System (Native pointer ALWAYS visible) ---------- */
+      .cursify-spotlight {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 340px;
+        height: 340px;
+        margin-left: -170px;
+        margin-top: -170px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 38;
+        opacity: 0;
+        will-change: transform, opacity;
+        background: radial-gradient(
+          circle,
+          rgba(127, 95, 66, 0.08) 0%,
+          rgba(127, 95, 66, 0.03) 38%,
+          transparent 70%
+        );
+        transition: opacity 0.35s ease;
+      }
+
+      html[data-theme='void-brutalist'] .cursify-spotlight {
+        background: radial-gradient(
+          circle,
+          rgba(255, 59, 31, 0.11) 0%,
+          rgba(255, 59, 31, 0.035) 38%,
+          transparent 70%
+        );
+      }
+
+      .cursify-spotlight.is-visible {
+        opacity: 1;
+      }
+
+      .cursify-pill {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 1200;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        border-radius: 999px;
+        background: rgba(17, 17, 16, 0.9);
+        color: #faf9f7;
+        border: 1px solid rgba(250, 249, 247, 0.18);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        opacity: 0;
+        will-change: transform, opacity;
+        transition: opacity 0.18s ease;
+      }
+
+      .cursify-pill.is-visible {
+        opacity: 1;
+      }
+
+      html[data-theme='void-brutalist'] .cursify-pill {
+        border-radius: 0;
+        background: rgba(8, 8, 10, 0.92);
+        color: #f4f2ec;
+        border: 1px solid #ff3b1f;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      }
+
+      .cursify-pill-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #c6a98a;
+      }
+
+      html[data-theme='void-brutalist'] .cursify-pill-dot {
+        border-radius: 0;
+        background: #ff3b1f;
+      }
+
+      /* Never force-hide the OS cursor */
+      body.custom-cursor-active,
+      body.custom-cursor-active * {
+        cursor: auto !important;
+      }
+
+      /* ---------- 3. Pure-HTML Boot Curtain ---------- */
+      html[data-theme='void-brutalist'] .void-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #08080a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        pointer-events: none;
+        animation: voidBootExit 0.65s cubic-bezier(0.76, 0, 0.24, 1) 0.55s forwards;
+      }
+
+      .void-boot-mark {
+        font-family: 'Syne', sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.6rem, 4vw, 3rem);
+        letter-spacing: 0.22em;
+        color: #f4f2ec;
+        text-transform: uppercase;
+      }
+
+      .void-boot-mark span {
+        color: #ff3b1f;
+      }
+
+      .void-boot-bar {
+        width: min(260px, 65vw);
+        height: 2px;
+        background: #24242c;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .void-boot-bar::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: #ff3b1f;
+        transform-origin: left center;
+        animation: voidBootBar 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .void-boot-code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.24em;
+        color: #84848e;
+        text-transform: uppercase;
+      }
+
+      @keyframes voidBootBar {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes voidBootExit {
+        0% { transform: translateY(0%); opacity: 1; }
+        99% { transform: translateY(-100%); opacity: 1; }
+        100% { transform: translateY(-100%); opacity: 0; visibility: hidden; }
+      }
+
+      /* ---------- 4. Pure-CSS Scanlines + Blueprint Micro-Grid ---------- */
+      html[data-theme='void-brutalist'] .void-scanlines {
+        position: fixed;
+        inset: 0;
+        z-index: 42;
+        pointer-events: none;
+        background-image:
+          repeating-linear-gradient(
+            0deg,
+            rgba(244, 242, 236, 0.018) 0px,
+            rgba(244, 242, 236, 0.018) 1px,
+            transparent 1px,
+            transparent 4px
+          ),
+          linear-gradient(90deg, rgba(244, 242, 236, 0.025) 1px, transparent 1px),
+          linear-gradient(0deg, rgba(244, 242, 236, 0.025) 1px, transparent 1px);
+        background-size: 100% 4px, 96px 96px, 96px 96px;
+        opacity: 0.72;
+      }
+
+      html[data-theme='void-brutalist'] .canvas-linen-overlay {
+        opacity: 0.14;
+        mix-blend-mode: screen;
+      }
+
+      /* ---------- 5. 4-Corner Fixed Viewport Frame HUD ---------- */
+      html[data-theme='void-brutalist'] .void-hud-frame {
+        position: fixed;
+        inset: 10px;
+        pointer-events: none;
+        z-index: 62;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(244, 242, 236, 0.55);
+      }
+
+      .void-hud-corner {
+        position: absolute;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 6px;
+        background: rgba(8, 8, 10, 0.58);
+        backdrop-filter: blur(4px);
+      }
+
+      .void-hud-tl { top: 0; left: 0; border-top: 1px solid #ff3b1f; border-left: 1px solid #ff3b1f; }
+      .void-hud-tr { top: 0; right: 0; border-top: 1px solid #ff3b1f; border-right: 1px solid #ff3b1f; }
+      .void-hud-bl { bottom: 0; left: 0; border-bottom: 1px solid #3b3b47; border-left: 1px solid #3b3b47; }
+      .void-hud-br { bottom: 0; right: 0; border-bottom: 1px solid #3b3b47; border-right: 1px solid #3b3b47; }
+
+      .void-live-dot {
+        width: 6px;
+        height: 6px;
+        background: #c8ff3e;
+        box-shadow: 0 0 8px rgba(200, 255, 62, 0.75);
+        animation: voidPulse 1.8s ease-in-out infinite;
+      }
+
+      @keyframes voidPulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.35; transform: scale(0.75); }
+      }
+
+      @media (max-width: 768px) {
+        html[data-theme='void-brutalist'] .void-hud-frame {
+          display: none;
+        }
+      }
+
+      /* ---------- 6. CSS Scroll Telemetry Rail ---------- */
+      html[data-theme='void-brutalist'] .void-scroll-rail {
+        position: fixed;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+        width: 2px;
+        height: 110px;
+        background: rgba(244, 242, 236, 0.14);
+        z-index: 63;
+        pointer-events: none;
+      }
+
+      .void-scroll-rail::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: #ff3b1f;
+        transform-origin: top center;
+        transform: scaleY(0.15);
+      }
+
+      @supports (animation-timeline: scroll()) {
+        .void-scroll-rail::after {
+          animation: voidScrollFill linear both;
+          animation-timeline: scroll(root);
+        }
+      }
+
+      @keyframes voidScrollFill {
+        from { transform: scaleY(0); }
+        to { transform: scaleY(1); }
+      }
+
+      @media (max-width: 768px) {
+        html[data-theme='void-brutalist'] .void-scroll-rail {
+          display: none;
+        }
+      }
+
+      /* ---------- 7. Floating Theme Toggle Button ---------- */
+      .void-theme-toggle {
+        position: fixed;
+        left: 16px;
+        bottom: 16px;
+        z-index: 160;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        border: 1px solid #ff3b1f;
+        background: rgba(8, 8, 10, 0.9);
+        color: #f4f2ec;
+        backdrop-filter: blur(10px);
+        cursor: pointer;
+        transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      }
+
+      .void-theme-toggle:hover {
+        background: #ff3b1f;
+        color: #08080a;
+        transform: translateY(-2px);
+      }
+
+      html[data-theme='editorial-light'] .void-theme-toggle {
+        background: rgba(250, 249, 247, 0.94);
+        color: #111110;
+        border-color: #111110;
+      }
+
+      html[data-theme='editorial-light'] .void-theme-toggle:hover {
+        background: #111110;
+        color: #faf9f7;
+      }
+
+      .void-toggle-swatch {
+        width: 8px;
+        height: 8px;
+        background: #ff3b1f;
+      }
+
+      html[data-theme='editorial-light'] .void-toggle-swatch {
+        background: #7f5f42;
+      }
+
+      /* ---------- 8. Announcement Bar & Header ---------- */
+      html[data-theme='void-brutalist'] .announcement-bar {
+        background: #ff3b1f;
+        color: #08080a;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        border-bottom: 1px solid #08080a;
+      }
+
+      html[data-theme='void-brutalist'] .site-header {
+        background: rgba(8, 8, 10, 0.86);
+        border-bottom: 1px solid #24242c;
+        backdrop-filter: blur(18px) saturate(140%);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+      }
+
+      html[data-theme='void-brutalist'] .brand-mark {
+        font-family: 'Syne', sans-serif;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .brand-amp {
+        font-style: normal;
+        font-weight: 800;
+        color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .nav-link,
+      html[data-theme='void-brutalist'] .icon-btn,
+      html[data-theme='void-brutalist'] .mobile-menu-trigger {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.14em;
+        color: #b8b6b0;
+      }
+
+      html[data-theme='void-brutalist'] .nav-link:hover,
+      html[data-theme='void-brutalist'] .icon-btn:hover,
+      html[data-theme='void-brutalist'] .mobile-menu-trigger:hover {
+        color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .count-pill {
+        border-radius: 0;
+        background: #ff3b1f;
+        color: #08080a;
+        font-weight: 600;
+      }
+
+      html[data-theme='void-brutalist'] .market-select {
+        border-radius: 0;
+        border-color: #3b3b47;
+        background-color: #111115;
+        color: #f4f2ec;
+        background-image:
+          linear-gradient(45deg, transparent 50%, #ff3b1f 50%),
+          linear-gradient(135deg, #ff3b1f 50%, transparent 50%);
+      }
+
+      html[data-theme='void-brutalist'] .market-select:hover {
+        border-color: #ff3b1f;
+      }
+
+      /* ---------- 9. Trickle Shimmer Recolor ---------- */
+      html[data-theme='void-brutalist'] .trickle-shimmer {
+        background: linear-gradient(
+          110deg,
+          #ff3b1f 15%,
+          #f4f2ec 45%,
+          #c8ff3e 52%,
+          #f4f2ec 60%,
+          #ff3b1f 85%
+        );
+        background-size: 240% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* ---------- 10. Buttons (Hyperiux Arrow-Fill Brutalist Flip) ---------- */
+      html[data-theme='void-brutalist'] .hyx-btn {
+        border-radius: 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+      }
+
+      html[data-theme='void-brutalist'] .hyx-btn.primary {
+        background: #ff3b1f;
+        color: #08080a;
+        border-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .hyx-btn.primary::before {
+        background: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .hyx-btn.primary:hover {
+        color: #08080a;
+        border-color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .hyx-btn.outline {
+        background: transparent;
+        color: #f4f2ec;
+        border-color: #3b3b47;
+      }
+
+      html[data-theme='void-brutalist'] .hyx-btn.outline::before {
+        background: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .hyx-btn.outline:hover {
+        color: #08080a;
+        border-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .hyx-btn.light {
+        background: #ff3b1f;
+        color: #08080a;
+        border-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .hyx-btn.light::before {
+        background: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .hyx-btn.light:hover {
+        color: #08080a;
+        border-color: #f4f2ec;
+      }
+
+      /* ---------- 11. Hero Brutalist Transformation ---------- */
+      html[data-theme='void-brutalist'] .hero {
+        background: #08080a;
+        border-bottom: 1px solid #24242c;
+      }
+
+      html[data-theme='void-brutalist'] .hero-media img {
+        filter: contrast(1.12) brightness(0.72) saturate(0.7);
+      }
+
+      html[data-theme='void-brutalist'] .hero-scrim {
+        background:
+          linear-gradient(90deg, rgba(8, 8, 10, 0.92) 0%, rgba(8, 8, 10, 0.56) 46%, rgba(8, 8, 10, 0.28) 100%),
+          linear-gradient(180deg, rgba(8, 8, 10, 0.45) 0%, rgba(8, 8, 10, 0.08) 40%, rgba(8, 8, 10, 0.92) 100%),
+          radial-gradient(circle at 20% 80%, rgba(255, 59, 31, 0.14), transparent 52%);
+      }
+
+      html[data-theme='void-brutalist'] .hero-content {
+        max-width: 860px;
+        border-left: 2px solid #ff3b1f;
+        margin-left: clamp(1rem, 3.5vw, 3rem);
+        margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
+        padding: clamp(1.4rem, 3vw, 2.4rem) clamp(1.4rem, 3vw, 2.6rem);
+        background: rgba(8, 8, 10, 0.52);
+        backdrop-filter: blur(10px);
+      }
+
+      html[data-theme='void-brutalist'] .hero-kicker {
+        color: #ff3b1f;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+      }
+
+      html[data-theme='void-brutalist'] .hero-kicker::before {
+        background: #ff3b1f;
+        width: 20px;
+        height: 2px;
+      }
+
+      html[data-theme='void-brutalist'] .hero-title {
+        font-family: 'Syne', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+        line-height: 0.92;
+        letter-spacing: -0.03em;
+      }
+
+      html[data-theme='void-brutalist'] .hero-title em {
+        font-style: normal;
+        color: transparent;
+        -webkit-text-stroke: 1.5px #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .hero-subtitle {
+        color: #c7c5be;
+        font-weight: 400;
+      }
+
+      html[data-theme='void-brutalist'] .hero-meta-strip {
+        padding: 10px 14px;
+        border: 1px solid #24242c;
+        background: rgba(8, 8, 10, 0.72);
+        backdrop-filter: blur(8px);
+        color: #b8b6b0;
+      }
+
+      /* ---------- 12. Sections, Headings & Manifesto ---------- */
+      html[data-theme='void-brutalist'] .section {
+        background: #08080a;
+        border-bottom: 1px solid #1d1d24;
+      }
+
+      html[data-theme='void-brutalist'] .section-header {
+        border-bottom: 1px solid #24242c;
+      }
+
+      html[data-theme='void-brutalist'] .eyebrow {
+        color: #ff3b1f;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+      }
+
+      html[data-theme='void-brutalist'] .section-title {
+        font-family: 'Syne', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        line-height: 0.98;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .section-title em {
+        font-style: normal;
+        color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .manifesto-band {
+        background: #0f0f13;
+        border-top: 1px solid #24242c;
+        border-bottom: 1px solid #24242c;
+      }
+
+      html[data-theme='void-brutalist'] .manifesto-canvas {
+        opacity: 0.65;
+      }
+
+      html[data-theme='void-brutalist'] .manifesto-quote {
+        font-family: 'Syne', sans-serif;
+        font-weight: 600;
+        font-size: clamp(1.5rem, 2.7vw, 2.3rem);
+        line-height: 1.15;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .manifesto-quote em {
+        font-style: normal;
+        color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .stat-value {
+        font-family: 'Syne', sans-serif;
+        font-weight: 800;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .stat-label {
+        color: #ff3b1f;
+      }
+
+      /* ---------- 13. Lookbook / Shop-the-Look (Square Reticles) ---------- */
+      html[data-theme='void-brutalist'] .look-tab {
+        border-color: #3b3b47;
+        background: #111115;
+        color: #b8b6b0;
+      }
+
+      html[data-theme='void-brutalist'] .look-tab.active {
+        background: #ff3b1f;
+        color: #08080a;
+        border-color: #ff3b1f;
+        font-weight: 700;
+      }
+
+      html[data-theme='void-brutalist'] .lookbook-stage {
+        background: #111115;
+        border: 1px solid #24242c;
+      }
+
+      html[data-theme='void-brutalist'] .lookbook-stage img {
+        filter: contrast(1.06) brightness(0.92) saturate(0.84);
+        transition: filter 0.45s ease;
+      }
+
+      html[data-theme='void-brutalist'] .lookbook-stage:hover img {
+        filter: contrast(1.04) brightness(0.98) saturate(1);
+      }
+
+      html[data-theme='void-brutalist'] .hotspot-pin {
+        border-radius: 0;
+        background: #08080a;
+        color: #ff3b1f;
+        border: 1.5px solid #ff3b1f;
+        font-weight: 700;
+        box-shadow: 0 0 0 3px rgba(8, 8, 10, 0.55);
+      }
+
+      html[data-theme='void-brutalist'] .hotspot-pin::after {
+        border-radius: 0;
+        border: 1px solid #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .hotspot-pin.is-active,
+      html[data-theme='void-brutalist'] .hotspot-pin:hover {
+        background: #ff3b1f;
+        color: #08080a;
+      }
+
+      html[data-theme='void-brutalist'] .hotspot-tag {
+        background: #ff3b1f;
+        color: #08080a;
+        font-weight: 700;
+      }
+
+      html[data-theme='void-brutalist'] .lookbook-panel-title {
+        font-family: 'Syne', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .lookbook-item {
+        border-bottom-color: #24242c;
+      }
+
+      html[data-theme='void-brutalist'] .lookbook-item.is-active,
+      html[data-theme='void-brutalist'] .lookbook-item:hover {
+        background: #14141a;
+      }
+
+      html[data-theme='void-brutalist'] .lookbook-item-thumb {
+        border: 1px solid #24242c;
+        background: #111115;
+      }
+
+      html[data-theme='void-brutalist'] .mini-size-select {
+        background: #08080a;
+        color: #f4f2ec;
+        border-color: #3b3b47;
+      }
+
+      html[data-theme='void-brutalist'] .mini-add-btn {
+        background: #ff3b1f;
+        color: #08080a;
+        font-weight: 700;
+      }
+
+      html[data-theme='void-brutalist'] .mini-add-btn:hover {
+        background: #f4f2ec;
+        color: #08080a;
+      }
+
+      /* ---------- 14. Parallax Strip Slider ---------- */
+      html[data-theme='void-brutalist'] .parallax-strip-wrap {
+        background: #0c0c10;
+        border-top: 1px solid #24242c;
+        border-bottom: 1px solid #24242c;
+      }
+
+      html[data-theme='void-brutalist'] .parallax-slide-img {
+        border: 1px solid #24242c;
+        background: #15151b;
+      }
+
+      html[data-theme='void-brutalist'] .parallax-slide-img img {
+        filter: contrast(1.06) brightness(0.92) saturate(0.84);
+      }
+
+      html[data-theme='void-brutalist'] .parallax-slide:hover .parallax-slide-img {
+        border-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .parallax-slide:hover .parallax-slide-img img {
+        filter: none;
+      }
+
+      /* ---------- 15. Catalog Filters & Brutalist Grid Cards ---------- */
+      html[data-theme='void-brutalist'] .cat-pill,
+      html[data-theme='void-brutalist'] .filter-toggle-btn,
+      html[data-theme='void-brutalist'] .facet-chip {
+        border-radius: 0;
+        background: #111115;
+        border-color: #2e2e38;
+        color: #b8b6b0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+      }
+
+      html[data-theme='void-brutalist'] .cat-pill:hover,
+      html[data-theme='void-brutalist'] .filter-toggle-btn:hover,
+      html[data-theme='void-brutalist'] .facet-chip:hover {
+        border-color: #ff3b1f;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .cat-pill.active,
+      html[data-theme='void-brutalist'] .filter-toggle-btn.active,
+      html[data-theme='void-brutalist'] .facet-chip.active {
+        background: #ff3b1f;
+        border-color: #ff3b1f;
+        color: #08080a;
+        font-weight: 700;
+      }
+
+      html[data-theme='void-brutalist'] .facet-panel {
+        background: #111115;
+        border-color: #24242c;
+      }
+
+      html[data-theme='void-brutalist'] .price-range-input {
+        accent-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .active-filter-tag {
+        background: #17171c;
+        border-color: #ff3b1f;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .product-card {
+        background: #0e0e12;
+        border: 1px solid #22222a;
+        padding: 10px;
+        gap: 0.8rem;
+        transition: border-color 0.28s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      html[data-theme='void-brutalist'] .product-card:hover {
+        border-color: #ff3b1f;
+        transform: translateY(-3px);
+      }
+
+      html[data-theme='void-brutalist'] .product-card-media {
+        background: #141419;
+        border: 1px solid #1f1f27;
+      }
+
+      html[data-theme='void-brutalist'] .product-card-media img {
+        filter: contrast(1.06) brightness(0.92) saturate(0.8);
+      }
+
+      html[data-theme='void-brutalist'] .product-card:hover .product-card-media img {
+        filter: contrast(1.04) brightness(0.98) saturate(1);
+      }
+
+      html[data-theme='void-brutalist'] .card-badge {
+        background: #08080a;
+        color: #f4f2ec;
+        border: 1px solid #3b3b47;
+        font-weight: 600;
+      }
+
+      html[data-theme='void-brutalist'] .card-badge.soldout {
+        background: #ff3b1f;
+        color: #08080a;
+        border-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .card-wishlist-btn {
+        border-radius: 0;
+        background: rgba(8, 8, 10, 0.84);
+        border: 1px solid #3b3b47;
+      }
+
+      html[data-theme='void-brutalist'] .card-wishlist-btn:hover {
+        background: #ff3b1f;
+        border-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .card-wishlist-btn:hover svg {
+        stroke: #08080a;
+      }
+
+      html[data-theme='void-brutalist'] .quick-add-bar {
+        background: rgba(8, 8, 10, 0.92);
+        border: 1px solid #3b3b47;
+      }
+
+      html[data-theme='void-brutalist'] .quick-size-btn {
+        background: #141419;
+        color: #f4f2ec;
+        border-color: #3b3b47;
+      }
+
+      html[data-theme='void-brutalist'] .quick-size-btn:hover {
+        background: #ff3b1f;
+        color: #08080a;
+        border-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .product-name {
+        color: #f4f2ec;
+        font-weight: 500;
+      }
+
+      html[data-theme='void-brutalist'] .product-price {
+        color: #c8ff3e;
+        font-weight: 500;
+      }
+
+      html[data-theme='void-brutalist'] .swatch-dot {
+        border-radius: 0;
+        border-color: rgba(244, 242, 236, 0.35);
+      }
+
+      html[data-theme='void-brutalist'] .swatch-dot.active {
+        outline: 1.5px solid #ff3b1f;
+        outline-offset: 2px;
+      }
+
+      html[data-theme='void-brutalist'] .load-progress {
+        background: #24242c;
+      }
+
+      html[data-theme='void-brutalist'] .load-progress-fill {
+        background: #ff3b1f;
+      }
+
+      /* ---------- 16. FAQ, Drawers, PDP, Search, Checkout ---------- */
+      html[data-theme='void-brutalist'] .faq-section {
+        background: #0c0c10;
+        border-top: 1px solid #24242c;
+        border-bottom: 1px solid #24242c;
+      }
+
+      html[data-theme='void-brutalist'] .faq-trigger {
+        font-family: 'Syne', sans-serif;
+        font-weight: 600;
+        font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .faq-trigger:hover {
+        color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .overlay-backdrop {
+        background: rgba(4, 4, 6, 0.78);
+        backdrop-filter: blur(8px);
+      }
+
+      html[data-theme='void-brutalist'] .drawer-panel,
+      html[data-theme='void-brutalist'] .pdp-modal,
+      html[data-theme='void-brutalist'] .search-overlay,
+      html[data-theme='void-brutalist'] .checkout-modal {
+        background: #0d0d11;
+        color: #f4f2ec;
+        border: 1px solid #2e2e38;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.68);
+      }
+
+      html[data-theme='void-brutalist'] .drawer-title,
+      html[data-theme='void-brutalist'] .pdp-title {
+        font-family: 'Syne', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .shipping-meter,
+      html[data-theme='void-brutalist'] .drawer-footer {
+        background: #131318;
+      }
+
+      html[data-theme='void-brutalist'] .shipping-meter-fill {
+        background: #c8ff3e;
+      }
+
+      html[data-theme='void-brutalist'] .pdp-close {
+        border-radius: 0;
+        background: #08080a;
+        color: #f4f2ec;
+        border-color: #3b3b47;
+      }
+
+      html[data-theme='void-brutalist'] .pdp-close:hover {
+        background: #ff3b1f;
+        color: #08080a;
+        border-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .pdp-info-pane form input,
+      html[data-theme='void-brutalist'] .field input,
+      html[data-theme='void-brutalist'] .field select {
+        background: #14141a;
+        color: #f4f2ec;
+        border-color: #3b3b47;
+        border-radius: 0;
+      }
+
+      html[data-theme='void-brutalist'] .pdp-info-pane form input:focus,
+      html[data-theme='void-brutalist'] .field input:focus,
+      html[data-theme='void-brutalist'] .field select:focus {
+        border-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .pdp-size-btn {
+        background: #111115;
+        color: #f4f2ec;
+        border-color: #3b3b47;
+      }
+
+      html[data-theme='void-brutalist'] .pdp-size-btn.active,
+      html[data-theme='void-brutalist'] .pdp-size-btn:hover {
+        background: #ff3b1f;
+        color: #08080a;
+        border-color: #ff3b1f;
+        font-weight: 700;
+      }
+
+      html[data-theme='void-brutalist'] .lens-glass {
+        border-radius: 0;
+        border: 1.5px solid #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .lens-hint {
+        background: rgba(8, 8, 10, 0.88);
+        color: #c8ff3e;
+        border: 1px solid #3b3b47;
+      }
+
+      html[data-theme='void-brutalist'] .outfit-card {
+        background: #131318;
+        border-color: #24242c;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .outfit-card:hover {
+        border-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .search-input-line {
+        font-family: 'Syne', sans-serif;
+        font-weight: 600;
+        color: #f4f2ec;
+        border-bottom-color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .payment-option {
+        background: #131318;
+        border-color: #2e2e38;
+        color: #f4f2ec;
+      }
+
+      html[data-theme='void-brutalist'] .payment-option.active {
+        border-color: #ff3b1f;
+        box-shadow: inset 3px 0 0 #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .immersive-nav {
+        background: #060608;
+      }
+
+      html[data-theme='void-brutalist'] .immersive-nav-link {
+        font-family: 'Syne', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: clamp(2rem, 4.8vw, 3.8rem);
+      }
+
+      html[data-theme='void-brutalist'] .immersive-nav-link:hover {
+        color: #ff3b1f;
+      }
+
+      /* ---------- 17. Footer & Toast ---------- */
+      html[data-theme='void-brutalist'] .site-footer {
+        background: #050507;
+        border-top: 1px solid #24242c;
+      }
+
+      html[data-theme='void-brutalist'] .footer-heading {
+        color: #ff3b1f;
+      }
+
+      html[data-theme='void-brutalist'] .toast {
+        background: #ff3b1f;
+        color: #08080a;
+        font-weight: 700;
+        border: 1px solid #08080a;
+      }
+
+      /* ---------- 18. Accessibility: Reduced Motion ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        html[data-theme='void-brutalist'] .void-boot {
+          display: none !important;
+        }
+        .void-live-dot,
+        .void-scroll-rail::after {
+          animation: none !important;
+        }
+        .cursify-spotlight,
+        .cursify-pill {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Pure-HTML Boot Curtain -->
+    <div class="void-boot" aria-hidden="true">
+      <div class="void-boot-mark">NOIR <span>&amp;</span> LOOM</div>
+      <div class="void-boot-bar"></div>
+      <div class="void-boot-code">00 // INITIALIZING VOID ARCHIVE — AW26</div>
+    </div>
+
+    <!-- Pure-CSS Scanlines + Blueprint Grid Layer -->
+    <div class="void-scanlines" aria-hidden="true"></div>
+
+    <!-- Pure-HTML 4-Corner Viewport Frame HUD -->
+    <div class="void-hud-frame" aria-hidden="true">
+      <div class="void-hud-corner void-hud-tl">ARCHIVE // AW26</div>
+      <div class="void-hud-corner void-hud-tr"><span class="void-live-dot"></span>SYS.ONLINE</div>
+      <div class="void-hud-corner void-hud-bl">28.5244° N · 77.1855° E — DEL</div>
+      <div class="void-hud-corner void-hud-br">ED.02 // VOID SIGNAL</div>
+    </div>
+
+    <!-- Pure-CSS Scroll Progress Rail -->
+    <div class="void-scroll-rail" aria-hidden="true"></div>
+
+    <!-- React App Mount -->
+    <div id="root"></div>
+
+    <!-- Pure-HTML Live Theme Flip Switcher (VOID Dark ⇄ Editorial Light) -->
+    <button
+      type="button"
+      id="voidThemeToggle"
+      class="void-theme-toggle"
+      aria-label="Toggle between VOID dark theme and Editorial light theme"
+    >
+      <span class="void-toggle-swatch" aria-hidden="true"></span>
+      <span id="voidThemeLabel">MODE: VOID</span>
+    </button>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById('voidThemeToggle');
+        var label = document.getElementById('voidThemeLabel');
+        if (!btn || !label) return;
+
+        function sync() {
+          var isVoid = root.getAttribute('data-theme') !== 'editorial-light';
+          label.textContent = isVoid ? 'MODE: VOID' : 'MODE: LIGHT';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isVoid ? '#08080a' : '#faf9f7');
+        }
+
+        sync();
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'editorial-light'
+            ? 'void-brutalist'
+            : 'editorial-light';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('nl_theme', next); } catch (e) {}
+          sync();
+        });
+      })();
+    </script>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
